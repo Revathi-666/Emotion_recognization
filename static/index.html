@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EmotionX Realtime</title>
+  <link rel="stylesheet" href="/static/style.css?v=2" />
+</head>
+<body>
+  <div class="wrap">
+    <h1>EmotionX Realtime</h1>
+    <div class="grid">
+      <section>
+        <h2>Camera</h2>
+        <video id="video" autoplay playsinline></video>
+        <div class="row">
+          <button id="camStart">Start Camera</button>
+          <button id="camStop">Stop Camera</button>
+        </div>
+      </section>
+      <section>
+        <h2>Microphone</h2>
+        <div class="row">
+          <span id="micStatus" class="badge off">Mic: Off</span>
+        </div>
+        <div class="row">
+          <button id="micStart">Start Mic</button>
+          <button id="micStop">Stop Mic</button>
+        </div>
+        <div class="vu" title="Input level">
+          <div id="vuFill"></div>
+        </div>
+        <p class="hint">Captures 1s WAV chunks every second.</p>
+      </section>
+      <section>
+        <h2>Text</h2>
+        <input id="textInput" placeholder="Type your message..." />
+        <button id="textSend">Analyze Text</button>
+        <pre id="textOut"></pre>
+      </section>
+    </div>
+    <section class="fusion">
+      <h2>Realtime Fusion</h2>
+      <div class="row">
+        <label><input type="checkbox" id="autoRun" checked /> Auto every 1s</label>
+        <button id="fuseOnce">Run Now</button>
+      </div>
+      <pre id="fuseOut"></pre>
+    </section>
+    <footer><a href="/docs" target="_blank">Open API Docs</a></footer>
+  </div>
+  <canvas id="canvas" style="display:none;"></canvas>
+  <script src="/static/app.js?v=2"></script>
+</body>
+</html>
+
